@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR" class="abrindo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="token" content="{{TOKEN}}">
+<meta name="theme-color" content="#030403">
+<title>Painel da operação</title>
+<link rel="icon" type="image/webp" href="/web/ninja-parado.webp">
+<link rel="preload" href="/web/opensans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/estilo.css">
+</head>
+<body>
+<div id="abertura" aria-hidden="true"><div class="ab-fundo"></div><video class="ab-ninja" muted playsinline preload="auto"></video></div>
+<div class="fundo" aria-hidden="true"></div>
+<nav id="menu" aria-label="Telas"></nav>
+<main id="tela" tabindex="-1"><p class="vazio">Lendo a operação…</p></main>
+<dialog id="caixa"></dialog>
+<aside id="gaveta" popover aria-label="Avisos"></aside>
+<div id="recados" role="status" aria-live="polite"></div>
+<script src="/web/gsap.min.js"></script>
+<script src="/web/abertura.js"></script>
+<script src="/web/partes.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Nada daqui pode ir para o repositório: dados, logins e contas de cada um.
+config.json
+dados/
+iniciais/postados.json
+whats/node_modules/
+__pycache__/
+.claude/
+*.db
+*.db-*
+*.log
+client_secret*.json
+programa/Painel-*.exe
+para-github/

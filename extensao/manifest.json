@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Garimpo do Painel",
+  "version": "1.0",
+  "description": "Conta ao Painel da operação qual vídeo está aberto e põe uma barrinha para copiar, salvar e anotar. Não curte, não comenta e não rola.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3UXdNYm9hStGNF4aqc9PBbbDo2LZf2oWeeoDSstCT1CCfEXZeJvnxwUJzJKJaJ2AUO6ho/R7F0DixCDZ5Ix7N1KWvYeu0vNUz77C+a0DpAPHyylalxN69aqIylao8nmTt+w+gHnoEabfyz3jArNwGlwEq6ZVLsXeWkmi6e7CXDA7Kg6rxoi1OFAT7dg/IKcz9F2a7asKUVlsSik2gwpLt04cDRQoG8JqfkETVGMrm5OgAP+A1t6kxvg3l2GQkYRQzl8wkF5aaK+YCsCgc9y+Dzd90s9qeX4NuRuHwkPBdq6pThQkBsQxAd6RRq4gRJjDM0eFxg3bgM7AazQ5a39ifQIDAQAB",
+  "minimum_chrome_version": "110",
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": {"service_worker": "fundo.js"},
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*", "https://www.facebook.com/*", "https://m.facebook.com/*"],
+      "js": ["barra.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

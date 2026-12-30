@@ -1,0 +1,7 @@
+{
+  "name": "painel-whats",
+  "private": true,
+  "type": "module",
+  "description": "Ponte do painel com o WhatsApp: só manda avisos para o próprio dono.",
+  "dependencies": {"@whiskeysockets/baileys": "7.3.1"}
+}

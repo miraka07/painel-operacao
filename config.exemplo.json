@@ -1,0 +1,30 @@
+{
+  "_leia": "Modelo para uma instalação nova. Na primeira vez que o painel abre, este arquivo vira config.json, e é no config.json que você troca nomes, pastas e canais. meta_dia = quantos vídeos por dia. Pasta que não existir fica vazia, sem erro. Nunca colocar chave nem senha aqui.",
+  "instalacao_nova": true,
+  "porta": 8765,
+  "cofre": "C:/Operacao/notas",
+  "oficina": ["C:/Operacao/videos"],
+  "painel_canais": "C:/Operacao/navegador",
+  "fb_engine": "C:/Operacao/facebook",
+  "rotinas_json": "C:/Operacao/rotinas",
+  "dias_youtube": 6,
+  "pendentes_desde": "2026-12-20",
+  "marcas_views": [1000, 10000, 100000, 1000000],
+  "titulos": {},
+  "grupos": {"historias": "Histórias de IA", "3d": "Vídeos 3D", "shorts": "Memes e curiosidades"},
+  "perfis": [],
+  "contas": [
+    {"id": "face1", "rede": "facebook", "nome": "Minha conta do Facebook", "chrome": "Default", "canais": ["pagina1"]},
+    {"id": "google1", "rede": "youtube", "nome": "Minha conta do Google", "chrome": "Default", "canais": ["canal1"]}
+  ],
+  "chrome_exe": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "downloads": "C:/Operacao/downloads",
+  "chromes": {"Default": "Meu Chrome"},
+  "canais": [
+    {"id": "pagina1", "nome": "Minha página", "rede": "facebook", "grupo": "historias", "lingua": "PT", "meta_dia": 3, "horarios": ["07:00", "14:00", "21:00"]},
+    {"id": "canal1", "nome": "Meu canal", "rede": "youtube", "grupo": "shorts", "lingua": "PT", "meta_dia": 1, "horarios": ["19:00"]}
+  ],
+  "pastas_youtube": [
+    {"pasta": "C:/Operacao/youtube", "regras": [[".", "canal1"]]}
+  ]
+}
