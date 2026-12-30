@@ -1,14 +1,14 @@
 """Comando do painel. Os agentes usam isto no lugar do Chrome para postar e medir.
 
   python painel.py abrir                              liga o painel e abre a janela do programa
-  python painel.py postar --canal brunoff --video X.mp4 --capa X.jpg --titulo "..." --descricao "..." [--comentario "..."]
+  python painel.py postar --canal canal1 --video X.mp4 --capa X.jpg --titulo "..." --descricao "..." [--comentario "..."]
                           [--quando "2026-12-27 19:00" | --proximo] [--tags a,b] [--sem-ia] [--sessao "nome do chat"]
                           Página do Facebook aceita --capa quadro:3.5 (quadro aos 3,5 s do vídeo) e exige --descricao (a legenda)
-  python painel.py fila [--canal brunoff]             postagens e em que pé estão
-  python painel.py decisoes [--canal elpatron]        o que o dono aprovou, reprovou ou pediu para ajustar, com os motivos
+  python painel.py fila [--canal canal1]             postagens e em que pé estão
+  python painel.py decisoes [--canal pagina1]        o que o dono aprovou, reprovou ou pediu para ajustar, com os motivos
   python painel.py cancelar 12                        tira da fila uma postagem que o dono ainda não liberou
-  python painel.py metricas --canal brunoff [--agora] última leitura (ou lê na hora com --agora)
-  python painel.py retencao --canal brunoff --video ID   curva de retenção do Short
+  python painel.py metricas --canal canal1 [--agora] última leitura (ou lê na hora com --agora)
+  python painel.py retencao --canal canal1 --video ID   curva de retenção do Short
   python painel.py garimpo [--etiqueta gancho] [--favoritos]   vídeos de referência guardados no Garimpo, com a nota do dono
   python painel.py garimpo-salvar --url LINK [--nota "..."] [--etiquetas a,b]   guarda um vídeo de referência; nota nova entra embaixo da antiga
   python painel.py conexoes                           quais canais já estão na API

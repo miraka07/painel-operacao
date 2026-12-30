@@ -74,7 +74,7 @@ def _historias():
     for linha in ler_se(COFRE / '09-Operacoes' / 'FACEBOOK-Lista-40-Videos.md').splitlines():
         c = [x.strip() for x in linha.strip().strip('|').split('|')]
         if len(c) == 3 and re.fullmatch(r'[A-Z]{2}\d\d', c[0]):
-            # El Patrón 1-10: história | gancho. Os outros: esqueleto | história.
+            # Linhas antigas: história | gancho. As outras: esqueleto | história.
             cod, a, b = c
             r[cod] = (a, b) if cod <= 'EP10' else (b, '' if a == 'idem' else a)
     return r
@@ -294,20 +294,26 @@ def _quando(dia, mes, hora, minuto):
         return None
 
 
-def agenda_pitanga():
-    """A Pitanga anota os agendamentos em dois lugares: a tabela do Registro e a lista na nota da tarefa."""
+def agenda_registro():
+    """Agendamentos anotados em dois lugares: a tabela do Registro e a lista na nota da tarefa (`agenda_registro`, no config.json)."""
+    c = CONFIG.get('agenda_registro')
+    if not c:
+        return []
     r = {}
     for linha in ler(COFRE / '06-Aprendizados' / 'Registro-Experimentos.md').splitlines():
         if m := re.match(r'\| (\d\d)/(\d\d) (\d\d?)h(\d\d)? (https://\S+) \| (t\d+\w*)[^|]*\| ([^|]+)', linha):
             r[m[5]] = {'quando': _quando(*m.groups()[:4]), 'arquivo': m[6], 'titulo': limpa(m[7])}
-    for linha in ler(COFRE / '08-Tarefas' / 'Pitanga Shorts.md').splitlines():
+    for linha in ler(COFRE / '08-Tarefas' / c['nota']).splitlines():
         if m := re.match(r'\s*- (\d\d)/(\d\d) (\d\d?)h(\d\d)?: ([^,]+), (https://\S+)', linha):
             r[m[6]] = {'quando': _quando(*m.groups()[:4]), 'arquivo': '', 'fim': re.sub(r'\s+', '-', m[5].strip().lower()), 'titulo': limpa(m[5])}
-    return [{'canal': 'pitanga', 'link': k, **v} for k, v in r.items() if v['quando']]
+    return [{'canal': c['canal'], 'link': k, **v} for k, v in r.items() if v['quando']]
 
 
 def agenda():
-    """Linhas '| dd/mm hh:mm | título | formato | arquivo | link |' da Agenda (só o Brunoff usa esse formato)."""
+    """Linhas '| dd/mm hh:mm | título | formato | arquivo | link |' da Agenda, do canal em `agenda_canal`, no config.json."""
+    canal = CONFIG.get('agenda_canal')
+    if not canal:
+        return []
     r = []
     for linha in ler(COFRE / '05-Producao' / 'Agenda-Postagens.md').splitlines():
         c = [x.strip() for x in linha.strip().strip('|').split('|')]
@@ -318,7 +324,7 @@ def agenda():
         if not q:
             continue
         link = re.search(r'https://\S+', c[-1])
-        r.append({'canal': 'brunoff', 'quando': q, 'titulo': limpa(c[1]), 'arquivo': limpa(c[3]), 'link': link[0] if link else ''})
+        r.append({'canal': canal, 'quando': q, 'titulo': limpa(c[1]), 'arquivo': limpa(c[3]), 'link': link[0] if link else ''})
     return r
 
 
@@ -363,7 +369,7 @@ def _ficha_solta(pasta, nome):
 
 
 def _textos(caminho):
-    """Arquivo com o título e a descrição de vários vídeos (a Pitanga usa um só). Vídeo citado ali foi entregue."""
+    """Arquivo com o título e a descrição de vários vídeos (há canal que usa um só). Vídeo citado ali foi entregue."""
     return {re.sub(r'^subir-', '', Path(x['arquivo']).stem): x for x in json.loads(ler(caminho)) if isinstance(x, dict) and x.get('arquivo')} if caminho else {}
 
 
@@ -801,7 +807,7 @@ def _decididos(videos):
 
 def tudo():
     alertas = []
-    ag = tentar(alertas, 'Agenda', agenda, vazio=[]) + tentar(alertas, 'Agenda da Pitanga', agenda_pitanga, vazio=[])
+    ag = tentar(alertas, 'Agenda', agenda, vazio=[]) + tentar(alertas, 'Agenda do Registro', agenda_registro, vazio=[])
     esperando = _fila_do_painel(('aguardando', 'liberada', 'enviando', 'erro', 'incerta'))
     shopee = tentar(alertas, 'Vídeos da Shopee', videos_shopee, alertas, vazio=[])
     com_video = {v['nome'] for v in shopee}  # a história que era ideia na fila e já virou vídeo aparece uma vez só
@@ -820,7 +826,7 @@ def tudo():
                 and not any(p['canal'] == a['canal'] and mesmo(a['arquivo'], p['arquivo']) for p in sairam)
                 and not any(mesmo(a['arquivo'], arq) for arq in reprovados)]
     if perdidos:
-        alertas.append(('erro', f'Brunoff: {len(perdidos)} {"horário da agenda passou" if len(perdidos) == 1 else "horários da agenda passaram"} sem link de postagem '
+        alertas.append(('erro', f'{CANAIS[perdidos[0]["canal"]]["nome"]}: {len(perdidos)} {"horário da agenda passou" if len(perdidos) == 1 else "horários da agenda passaram"} sem link de postagem '
                                 f'({", ".join(time.strftime("%d/%m %H:%M", time.localtime(a["quando"])) for a in perdidos)}).'))
     return {'lido': agora, 'videos': videos, 'agenda': [a for a in ag if agora - 2 * 86400 < a['quando'] < agora + 14 * 86400],
             'decisoes': tentar(alertas, 'Aprovações', decisoes_pendentes, vazio=[]),

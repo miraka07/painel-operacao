@@ -20,7 +20,7 @@ _ultimo = {'itens': [], 'lido': 0}  # se o arquivo estiver sendo gravado, a tela
 
 
 def canal_da(pagina):
-    """O nome na agenda pode ser mais comprido que o do painel: "El Patrón Ruvalcaba" é o canal El Patrón."""
+    """O nome na agenda pode ser mais comprido que o do painel: "Nome Completo da Página" é o canal "Nome"."""
     for c in CANAIS.values():
         if c['rede'] == 'facebook' and (pagina == c['nome'] or pagina.startswith(c['nome'] + ' ')):
             return c['id']

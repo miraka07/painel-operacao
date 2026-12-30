@@ -82,12 +82,12 @@ O painel não esconde nem disfarça o computador. Nenhum programa garante que um
 Rodar dentro desta pasta. A resposta vem em JSON.
 
 ```
-python painel.py postar --canal elpatron --video "D:\...\EP09-v5.mp4" --capa quadro:2 --descricao "legenda" --proximo --sessao "El Patrón"
-python painel.py postar --canal mirakario --video X.mp4 --capa X.jpg --titulo "..." --descricao "..." --quando "2026-12-30 19:00"
-python painel.py fila --canal elpatron
-python painel.py decisoes --canal elpatron
-python painel.py metricas --canal brunoff --agora
-python painel.py retencao --canal brunoff --video ID
+python painel.py postar --canal pagina1 --video "D:\...\VIDEO-v5.mp4" --capa quadro:2 --descricao "legenda" --proximo --sessao "nome do chat"
+python painel.py postar --canal canal1 --video X.mp4 --capa X.jpg --titulo "..." --descricao "..." --quando "2026-12-30 19:00"
+python painel.py fila --canal pagina1
+python painel.py decisoes --canal pagina1
+python painel.py metricas --canal canal1 --agora
+python painel.py retencao --canal canal1 --video ID
 python painel.py garimpo --etiqueta gancho --favoritos
 python painel.py garimpo-salvar --url LINK --nota "o que prende" --etiquetas gancho,som
 python painel.py conexoes
@@ -107,7 +107,7 @@ Várias sessões podem usar estes comandos ao mesmo tempo: não há vez nem trav
 Só vídeo entregue. Prévia, prova e pedaço ficam de fora. O vídeo aparece sozinho quando o chat faz uma destas coisas:
 
 - **Facebook:** escreve `PRONTO vN` na linha do código, na `FILA.md`. Reel de afiliado aparece na versão com setas, que é a que vai ao ar (dono, 26/12). O aprovado sem setas volta para aprovar com elas. O sem setas não entra na fila de postagem.
-- **YouTube:** deixa ao lado do vídeo a ficha com título ou a capa, ou cita o arquivo na nota da tarefa, em uma linha que começa com "- Final:", "- Vídeo:" ou "- Arquivos:". Na Pitanga, vale o título no `postagem.json`.
+- **YouTube:** deixa ao lado do vídeo a ficha com título ou a capa, ou cita o arquivo na nota da tarefa, em uma linha que começa com "- Final:", "- Vídeo:" ou "- Arquivos:". Com `textos` na pasta, vale o título do arquivo de textos.
 - Vídeo na agenda ou com decisão sua também entra.
 
 ## De onde vem o registro de postados
@@ -118,7 +118,7 @@ Só vídeo entregue. Prévia, prova e pedaço ficam de fora. O vídeo aparece so
 ## O que o painel não consegue saber
 
 - **"Não lida" na grade:** a agenda daquele canal não está nas notas e a API não está ligada. Confira no site antes de marcar horário.
-- Brunoff, Pitanga e Mirakário: os horários vêm das notas do cofre. Se um chat agendar e não anotar, o painel não vê.
+- Canal com `agenda` ligada no `config.json`: os horários vêm das notas do cofre. Se um chat agendar e não anotar, o painel não vê.
 - Vídeo sem decisão fica na lista até você decidir, a partir de 20/12/2026 (`pendentes_desde`, no `config.json`). O já postado sai da lista depois de 6 dias (`dias_youtube`) e continua no registro de postados.
 
 ## Limites oficiais (conferidos em 26/12/2026)

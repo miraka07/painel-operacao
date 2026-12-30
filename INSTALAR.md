@@ -11,7 +11,7 @@ Cada pessoa tem o seu painel, com as suas contas. Nenhum login, chave, vídeo ap
 
 ## Passo a passo
 
-1. Baixe o projeto do GitHub e abra o PowerShell na pasta dele.
+1. No PowerShell, baixe o projeto e entre na pasta: `git clone https://github.com/miraka07/painel-operacao`, depois `cd painel-operacao`. Precisa do Git instalado.
 2. Instale as peças do Python: `python -m pip install -r requirements.txt`
 3. Instale as peças do WhatsApp: `cd whats`, depois `npm ci --ignore-scripts`, depois `cd ..`
 4. Abra com dois cliques em **Abrir painel.bat**. Na primeira vez o painel cria o seu `config.json`.
@@ -20,7 +20,8 @@ Cada pessoa tem o seu painel, com as suas contas. Nenhum login, chave, vídeo ap
 
 ## Cuidados
 
-- O repositório deve ser **privado**.
+- O repositório é **público**. Nunca envie para ele conta, chave, vídeo ou número seu.
+- Para receber uma versão nova: feche o painel e rode `git pull` na pasta. O seu `config.json` e a pasta `dados` ficam como estão.
 - O `.gitignore` já deixa de fora `config.json`, a pasta `dados` e a lista de postados. Não force o envio deles.
 - As chaves ficam nas variáveis do Windows de cada computador, nunca em arquivo.
 - O painel só abre no próprio computador. Ele não é acessível pela internet.
